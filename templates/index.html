@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF to Excel Converter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📄 PDF to Excel Converter</h1>
+        <div class="subtitle">Upload PDF, get Excel in seconds</div>
+        
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+        
+        <form method="post" enctype="multipart/form-data">
+            <div class="upload-area" onclick="document.getElementById('pdf_file').click()">
+                <div class="upload-icon">📁</div>
+                <div>Click to upload PDF</div>
+                <small>PDF file only</small>
+                <input type="file" name="pdf_file" id="pdf_file" accept=".pdf" required>
+            </div>
+            
+            <div id="fileInfo" class="file-info" style="display:none;"></div>
+            
+            <button type="submit">🚀 Convert to Excel</button>
+        </form>
+        
+        <div class="features">
+            <h3>✨ Features:</h3>
+            <li>✅ Extract tables from any PDF</li>
+            <li>✅ Multiple tables supported</li>
+            <li>✅ Instant download</li>
+        </div>
+        
+        <div class="pricing">
+            💰 <strong>Pocket money plan:</strong><br>
+            Free for first 5 conversions | Then ₹99/month
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
